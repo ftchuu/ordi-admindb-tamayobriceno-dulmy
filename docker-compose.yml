@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: db_hospital
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_root_password
+      MYSQL_DATABASE: tamayo_briceno_dulmyanahi
+    secrets:
+      - mysql_root_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./scripts:/docker-entrypoint-initdb.d # script de inicialización
+      - mysql_data:/var/lib/mysql # persistencia de datos
+
+secrets:
+  mysql_root_password:
+    file: ./secrets/root_pwd.txt
+
+volumes:
+  mysql_data:

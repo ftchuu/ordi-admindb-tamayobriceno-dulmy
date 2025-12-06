@@ -1,0 +1,145 @@
+TABLE Paciente {
+  id INT [PK, increment]
+  id_contact_info INT
+  id_insurer INT
+  first_name VARCHAR
+  middle_name VARCHAR
+  last_name VARCHAR 
+  birthday DATE
+  email VARCHAR
+  phone_number INT
+  created_at DATETIME
+  created_by DATETIME
+  updated_at DATETIME
+  updated_by DATETIME
+}
+
+TABLE Contact_Info {
+  id INT [pk, increment]
+  first_name VARCHAR
+  middle_name VARCHAR
+  last_name VARCHAR
+  phone_number INT
+  email VARCHAR
+  created_at DATETIME
+  created_by DATETIME
+  updated_at DATETIME
+  updated_by DATETIME
+}
+
+TABLE Doctor {
+  id INT [pk, increment]
+  first_name VARCHAR
+  middle_name VARCHAR
+  last_name VARCHAR
+  phone_number INT
+  email VARCHAR
+  created_at DATETIME
+  created_by DATETIME
+  updated_at DATETIME
+  updated_by DATETIME
+}
+
+TABLE Consult {
+  id INT [pk, increment]
+  id_doctor INT
+  id_prescription VARCHAR
+  id_vital_signs INT
+  procediment VARCHAR
+  date DATETIME
+  motive VARCHAR
+  sede Sede
+  created_at DATETIME
+  created_by DATETIME
+  updated_at DATETIME
+  updated_by DATETIME
+}
+
+ENUM Sede {
+  North
+  Center
+  South
+}
+
+TABLE Prescription {
+  id INT [pk, increment]
+  id_medicine INT
+  name INT
+  dose INT
+  created_at DATETIME
+  created_by DATETIME
+  updated_at DATETIME
+  updated_by DATETIME
+}
+
+TABLE Vital_Signs {
+  id INT [pk, increment]
+  temperature INT
+  bpm INT
+  created_at DATETIME
+  created_by DATETIME
+  updated_at DATETIME
+  updated_by DATETIME
+}
+
+TABLE Medicine {
+  id INT [pk, increment]
+  name VARCHAR
+  created_at DATETIME
+  created_by DATETIME
+  updated_at DATETIME
+  updated_by DATETIME
+}
+
+TABLE Lab_Results {
+  id INT [pk, increment]
+  id_pacient INT
+  results VARCHAR
+  date DATE
+  created_at DATETIME
+  created_by DATETIME
+  updated_at DATETIME
+  updated_by DATETIME
+}
+
+TABLE Insurer {
+  id INT [pk, increment]
+  name VARCHAR
+
+  addres VARCHAR
+  created_at DATETIME
+  created_by DATETIME
+  updated_at DATETIME
+  updated_by DATETIME
+}
+
+TABLE Pacient_History {
+  id INT [pk, increment]
+  id_pacient INT
+  id_consult INT
+  id_lab_results INT [NULL]
+  created_at DATETIME
+  created_by DATETIME
+  updated_at DATETIME
+  updated_by DATETIME
+}
+
+Ref: Paciente.id_contact_info < Contact_Info.id
+
+Ref: "Doctor"."id" - "Consult"."id_doctor"
+
+Ref: "Prescription"."id" > "Consult"."id_prescription"
+
+Ref: "Prescription"."id_medicine" < "Medicine"."id"
+
+Ref: "Consult"."id_vital_signs" - "Vital_Signs"."id"
+
+Ref: "Paciente"."id" - "Pacient_History"."id_pacient"
+
+Ref: "Consult"."id" > "Pacient_History"."id_consult"
+
+Ref: "Lab_Results"."id" > "Pacient_History"."id_lab_results"
+
+Ref: "Paciente"."id" < "Lab_Results"."id_pacient"
+
+Ref: "Paciente"."id_insurer" < "Insurer"."id"
