@@ -124,6 +124,17 @@ TABLE Pacient_History {
   updated_by DATETIME
 }
 
+TABLE Admissions {
+  id INT [pk, increment]
+  id_pacient INT
+  admitted_at DATETIME
+  discharged_at DATETIME
+  created_at DATETIME
+  created_by DATETIME
+  updated_at DATETIME
+  updated_by DATETIME
+}
+
 Ref: Paciente.id_contact_info < Contact_Info.id
 
 Ref: "Doctor"."id" - "Consult"."id_doctor"
@@ -143,3 +154,5 @@ Ref: "Lab_Results"."id" > "Pacient_History"."id_lab_results"
 Ref: "Paciente"."id" < "Lab_Results"."id_pacient"
 
 Ref: "Paciente"."id_insurer" < "Insurer"."id"
+
+Ref: "Paciente"."id" < "Admissions"."id_pacient"
