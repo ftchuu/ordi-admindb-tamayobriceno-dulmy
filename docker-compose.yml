@@ -6,6 +6,7 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_root_password
       MYSQL_DATABASE: tamayo_briceno_dulmyanahi
+      MYSQL_USER: root
     secrets:
       - mysql_root_password
     ports:

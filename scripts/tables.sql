@@ -149,4 +149,18 @@ CREATE TABLE IF NOT EXISTS `Pacient_History` (
   CONSTRAINT `fk_ph_labresults` FOREIGN KEY (`id_lab_results`) REFERENCES `Lab_Results` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS `Admissions` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `id_pacient` INT NOT NULL,
+  `admitted_at` DATETIME NOT NULL,
+  `discharged_at` DATETIME,
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  `created_by` INT,
+  `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updated_by` INT,
+  PRIMARY KEY (`id`),
+  KEY `fk_admissions_paciente` (`id_pacient`),
+  CONSTRAINT `fk_admissions_paciente` FOREIGN KEY (`id_pacient`) REFERENCES `Paciente` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
 SET FOREIGN_KEY_CHECKS = 1;

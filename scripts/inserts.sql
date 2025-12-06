@@ -120,5 +120,17 @@ INSERT INTO `Pacient_History` (`id`,`id_pacient`,`id_consult`,`id_lab_results`,`
 INSERT INTO `Pacient_History` (`id`,`id_pacient`,`id_consult`,`id_lab_results`,`created_by`,`updated_by`) VALUES
 (5,5,5,5,1,1) ON DUPLICATE KEY UPDATE `id`=`id`;
 
+-- Admissions 
+INSERT INTO `Admissions` (`id`,`id_pacient`,`admitted_at`,`discharged_at`,`created_by`,`updated_by`) VALUES
+(1,1,'2025-01-05 08:00:00','2025-01-10 12:00:00',1,1) ON DUPLICATE KEY UPDATE `id`=`id`;
+INSERT INTO `Admissions` (`id`,`id_pacient`,`admitted_at`,`discharged_at`,`created_by`,`updated_by`) VALUES
+(2,2,'2025-02-01 15:30:00','2025-02-03 09:00:00',1,1) ON DUPLICATE KEY UPDATE `id`=`id`;
+INSERT INTO `Admissions` (`id`,`id_pacient`,`admitted_at`,`discharged_at`,`created_by`,`updated_by`) VALUES
+(3,3,'2025-03-20 20:45:00',NULL,1,1) ON DUPLICATE KEY UPDATE `id`=`id`;
+INSERT INTO `Admissions` (`id`,`id_pacient`,`admitted_at`,`discharged_at`,`created_by`,`updated_by`) VALUES
+(4,4,'2025-04-10 07:15:00','2025-04-15 18:30:00',1,1) ON DUPLICATE KEY UPDATE `id`=`id`;
+INSERT INTO `Admissions` (`id`,`id_pacient`,`admitted_at`,`discharged_at`,`created_by`,`updated_by`) VALUES
+(5,5,'2025-05-25 22:00:00','2025-05-28 10:00:00',1,1) ON DUPLICATE KEY UPDATE `id`=`id`;
+
 SET FOREIGN_KEY_CHECKS = 1;
 
